@@ -39,7 +39,7 @@
       <label><span>Sexo</span><select id="sex"><option value="hombre">Hombre</option><option value="mujer">Mujer</option></select></label>
       <label><span>Masa corporal <small>(kg)</small></span><input id="mass" type="number" min="1" step="0.1" value="70"></label>
       <label><span>Fuerza máxima <small>(N)</small></span><input id="force" type="number" min="0" step="0.1" value="300"></label>
-      <label><span>Brazo de palanca <small>(m)</small></span><input id="lever" type="number" min="0.01" step="0.001" value="0.35"><em>Distancia desde el eje de la rodilla hasta el sensor</em></label>
+      <label><span>Brazo de palanca <small>(m)</small></span><input id="lever" type="number" min="0.01" step="0.001" value="0.35"><em>Distancia desde el eje de la rodilla hasta el punto de aplicación de la fuerza (ubicación del dinamómetro)</em></label>
     </div></div>
     <div class="panel result-panel" aria-live="polite"><div class="section-title light"><b>02</b><h2>Resultados</h2></div>
       <div class="results" id="results"><div class="result-row"><p>Torque relativo observado</p><strong id="observed">—</strong><small>N·m/kg</small></div><div class="result-row"><p>Torque relativo predicho</p><strong id="predicted">—</strong><small>N·m/kg</small></div><div class="percentage-card"><p>Porcentaje del torque relativo predicho</p><strong id="percentage">—</strong><div class="status-badge" id="status" role="status"><span class="status-dot" aria-hidden="true"></span><span id="status-text">Bajo el valor predicho</span></div><div class="meter" aria-hidden="true"><span id="bar"></span><i></i></div><small>100% corresponde al valor predicho para la edad y el sexo.</small></div></div>
