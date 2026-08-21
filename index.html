@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Calculadora clínica orientativa de torque relativo de extensores de rodilla.">
+  <title>Calculadora de torque relativo de extensores de rodilla</title>
+  <style>
+    :root{--navy:#173f6b;--dark:#102f51;--blue:#2d79b9;--sky:#eaf4fb;--ink:#17314d;--muted:#64758a;--line:#d7e2ec;--cream:#fff8df;--white:#fff}
+    *{box-sizing:border-box}body{margin:0;color:var(--ink);background:#f4f7fa;font-family:Arial,Helvetica,sans-serif}main{min-height:100vh}
+    .hero{padding:54px 24px 96px;text-align:center;color:#fff;background:radial-gradient(circle at 82% 12%,rgba(75,157,214,.42),transparent 26%),linear-gradient(135deg,var(--dark),var(--navy))}
+    .eyebrow{display:inline-block;margin-bottom:18px;padding:7px 12px;border:1px solid rgba(255,255,255,.35);border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+    .hero h1{max-width:850px;margin:0 auto;font-size:clamp(31px,5vw,52px);line-height:1.08;letter-spacing:-.035em}.hero p{max-width:680px;margin:20px auto 0;color:#dceaf5;font-size:18px;line-height:1.55}
+    .calculator{display:grid;grid-template-columns:1fr 1fr;max-width:1080px;margin:-55px auto 34px;padding:0 24px;filter:drop-shadow(0 18px 30px rgba(20,53,83,.15))}.panel{padding:34px}.input-panel{background:#fff;border-radius:18px 0 0 18px}.result-panel{color:#fff;background:var(--navy);border-radius:0 18px 18px 0}
+    .section-title{display:flex;align-items:center;gap:11px;margin-bottom:28px}.section-title b{display:grid;place-items:center;width:34px;height:34px;color:var(--navy);background:var(--sky);border-radius:50%;font-size:12px}.section-title h2{margin:0;font-size:20px}.section-title.light b{color:#fff;background:rgba(255,255,255,.15)}
+    .fields{display:grid;gap:18px}.fields label{display:grid;gap:7px}.fields label>span{font-size:14px;font-weight:700}.fields small{color:var(--muted);font-weight:400}.fields em{color:var(--muted);font-size:11px;font-style:normal}
+    input,select{width:100%;min-height:47px;padding:10px 13px;border:1px solid var(--line);border-radius:9px;color:var(--ink);background:var(--cream);font:inherit;font-size:16px;outline:none;transition:.2s}input:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(45,121,185,.16)}
+    .results{display:grid;gap:13px}.result-row{display:grid;grid-template-columns:1fr auto auto;align-items:baseline;gap:8px;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.14)}.result-row p,.percentage-card p{margin:0;font-size:14px}.result-row strong{font-size:25px}.result-row small{color:#b9d2e6;font-size:12px}
+    .percentage-card{margin-top:12px;padding:24px;border:1px solid rgba(255,255,255,.14);border-radius:13px;background:rgba(255,255,255,.08)}.percentage-card strong{display:block;margin:9px 0 12px;font-size:clamp(43px,7vw,66px);letter-spacing:-.04em}.percentage-card small{display:block;margin-top:11px;color:#cfe0ed;line-height:1.45}.meter{position:relative;height:8px;overflow:hidden;border-radius:999px;background:rgba(255,255,255,.14)}.meter span{display:block;height:100%;background:#77bde8;border-radius:inherit}.meter i{position:absolute;top:-3px;bottom:-3px;left:66.666%;width:2px;background:#fff}.validation{display:none;margin-top:42px;padding:18px;border-radius:10px;color:#fff1b8;background:rgba(255,255,255,.09);line-height:1.55}
+    .method-note{display:grid;grid-template-columns:1fr 1fr;gap:32px;max-width:1032px;margin:0 auto;padding:30px 24px 45px}.method-note>div{padding-left:18px;border-left:3px solid var(--blue)}.method-note h2{margin:0 0 8px;font-size:16px}.method-note p{margin:0;color:var(--muted);font-size:13px;line-height:1.65}footer{display:flex;justify-content:space-between;gap:20px;max-width:1032px;margin:0 auto;padding:22px 24px 36px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+    @media(max-width:760px){.hero{padding-top:38px}.calculator{grid-template-columns:1fr;margin-top:-55px}.input-panel{border-radius:16px 16px 0 0}.result-panel{border-radius:0 0 16px 16px}.method-note{grid-template-columns:1fr;gap:22px}footer{flex-direction:column}}@media(max-width:440px){.calculator{padding:0 12px}.panel{padding:25px 20px}.result-row{grid-template-columns:1fr auto}.result-row small{grid-column:2}}
+  </style>
+</head>
+<body>
+<main>
+  <header class="hero"><div class="eyebrow">Material complementario 1</div><h1>Calculadora de torque relativo de extensores de rodilla</h1><p>Estima el torque relativo observado y lo compara con el valor predicho según edad y sexo.</p></header>
+  <section class="calculator" aria-label="Calculadora de torque relativo">
+    <div class="panel input-panel"><div class="section-title"><b>01</b><h2>Datos de entrada</h2></div><div class="fields">
+      <label><span>Edad <small>(años)</small></span><input id="age" type="number" min="20" max="87" step="1" value="60"><em>Rango del modelo: 20–87 años</em></label>
+      <label><span>Sexo</span><select id="sex"><option value="hombre">Hombre</option><option value="mujer">Mujer</option></select></label>
+      <label><span>Masa corporal <small>(kg)</small></span><input id="mass" type="number" min="1" step="0.1" value="70"></label>
+      <label><span>Fuerza máxima <small>(N)</small></span><input id="force" type="number" min="0" step="0.1" value="300"></label>
+      <label><span>Brazo de palanca <small>(m)</small></span><input id="lever" type="number" min="0.01" step="0.001" value="0.35"><em>Distancia desde el eje de la rodilla hasta el sensor</em></label>
+    </div></div>
+    <div class="panel result-panel" aria-live="polite"><div class="section-title light"><b>02</b><h2>Resultados</h2></div>
+      <div class="results" id="results"><div class="result-row"><p>Torque relativo observado</p><strong id="observed">—</strong><small>N·m/kg</small></div><div class="result-row"><p>Torque relativo predicho</p><strong id="predicted">—</strong><small>N·m/kg</small></div><div class="percentage-card"><p>Porcentaje del torque relativo predicho</p><strong id="percentage">—</strong><div class="meter" aria-hidden="true"><span id="bar"></span><i></i></div><small>100% corresponde al valor predicho para la edad y el sexo.</small></div></div>
+      <div class="validation" id="validation">Revisa los datos ingresados. La edad debe estar entre 20 y 87 años, y la masa corporal y el brazo de palanca deben ser mayores que cero.</div>
+    </div>
+  </section>
+  <section class="method-note"><div><h2>¿Cómo se calcula?</h2><p>Torque relativo observado = fuerza máxima × brazo de palanca ÷ masa corporal. El valor predicho se obtiene de la ecuación derivada de la muestra del estudio.</p></div><div><h2>Uso clínico</h2><p>Herramienta orientativa, no diagnóstica. Para el seguimiento, repita la posición, el ángulo de rodilla, el brazo de palanca, la tensión de la correa, la estabilización y las instrucciones.</p></div></section>
+  <footer><p>Los datos se procesan en este navegador y no se almacenan.</p><p>Unidad de Kinesiología · Hospital terciario</p></footer>
+</main>
+<script>
+  const ids=['age','sex','mass','force','lever']; const el=Object.fromEntries(ids.map(id=>[id,document.getElementById(id)]));
+  const fmt=(v,d)=>new Intl.NumberFormat('es-CL',{minimumFractionDigits:d,maximumFractionDigits:d}).format(v);
+  function calculate(){const age=Number(String(el.age.value).replace(',','.')),mass=Number(String(el.mass.value).replace(',','.')),force=Number(String(el.force.value).replace(',','.')),lever=Number(String(el.lever.value).replace(',','.'));const valid=[age,mass,force,lever].every(Number.isFinite)&&age>=20&&age<=87&&mass>0&&force>=0&&lever>0;document.getElementById('results').style.display=valid?'grid':'none';document.getElementById('validation').style.display=valid?'none':'block';if(!valid)return;const observed=force*lever/mass;const predicted=3.244-0.02846*age-(el.sex.value==='mujer'?0.260:0);const percentage=observed/predicted*100;document.getElementById('observed').textContent=fmt(observed,3);document.getElementById('predicted').textContent=fmt(predicted,3);document.getElementById('percentage').textContent=fmt(percentage,1)+'%';document.getElementById('bar').style.width=Math.min(Math.max(percentage,0),150)/1.5+'%'}
+  ids.forEach(id=>el[id].addEventListener('input',calculate)); calculate();
+</script>
+</body>
+</html>
